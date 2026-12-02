@@ -1,0 +1,11 @@
+{
+  "name": "vanilla-js-calendar-story-snippets",
+  "version": "1.0.0",
+  "description": "Zero-dependency vanilla JS snippets for RFC 5545 floating-time .ics daily reminders, timezone-safe midnight unlocks, deterministic door grid shuffles, 9:16 Canvas Story PNGs, and privacy-first embeds.",
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "license": "MIT",
+  "homepage": "https://digitaleradventskalender.com/"
+}

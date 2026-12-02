@@ -1,0 +1,57 @@
+# Vanilla JS Calendar & 9:16 Story Snippets
+
+Zero-dependency vanilla JavaScript patterns extracted from building **[Digitaler Adventskalender](https://digitaleradventskalender.com/)** — a free, no-login, zero-upload German advent calendar builder that runs entirely in the browser.
+
+## What Is Inside
+
+| Module | What It Solves | Link in Live App |
+|---|---|---|
+| [`snippets/date-unlock.js`](./snippets/date-unlock.js) | `Temporal.PlainDate`-first local calendar arithmetic & timezone-safe midnight unlocks | [Digitaler Adventskalender](https://digitaleradventskalender.com/) |
+| [`snippets/ics-reminder.js`](./snippets/ics-reminder.js) | RFC 5545 multi-day **floating-time `.ics` reminders** (`VALARM`) without collecting user emails | [Collaborative Group Mode](https://digitaleradventskalender.com/mit-freunden) |
+| [`snippets/seeded-shuffle.js`](./snippets/seeded-shuffle.js) | Deterministic **FNV-1a + xorshift32** Fisher-Yates door permutation synced across recipients by ID | [Teams & Business Guide](https://digitaleradventskalender.com/fuer-teams) |
+| [`snippets/story-canvas.js`](./snippets/story-canvas.js) | Client-side `1080×1920` (**9:16 Story PNG**) renderer with automatic line wrapping | [Story Access Code Entry](https://digitaleradventskalender.com/code) |
+| [`snippets/privacy-media-embed.js`](./snippets/privacy-media-embed.js) | Strict `https:` sanitizer + click-to-load `youtube-nocookie.com` & localized `open.spotify.com/intl-*` parser | [Free Alternatives Comparison](https://digitaleradventskalender.com/alternativen) |
+
+## Quick Usage
+
+### 1. Generate a 24-Day Floating-Time `.ics` File (Zero Backend)
+
+```js
+import { buildFloatingIcsBlob } from "./snippets/ics-reminder.js";
+
+const blob = buildFloatingIcsBlob({
+  title: "24 kleine Freuden im Dezember",
+  startStr: "2026-12-01",
+  count: 24,
+  shareUrl: "https://digitaleradventskalender.com/?c=EXAMPLE123"
+});
+
+const url = URL.createObjectURL(blob);
+```
+
+Because `DTSTART:YYYYMMDDT090000` omits any trailing `Z` timezone suffix, Apple Calendar, Google Calendar, and Outlook automatically trigger each morning alert at `09:00` in the recipient's own local timezone.
+
+### 2. Deterministic Calendar Door Shuffle
+
+```js
+import { doorOrder } from "./snippets/seeded-shuffle.js";
+
+// Always produces the exact same shuffled layout for a shared calendar ID
+const layout = doorOrder(24, true, "CALENDAR_PUBLIC_ID");
+```
+
+### 3. Run Unit Tests (Node >= 18)
+
+```bash
+npm test
+```
+
+## Live Examples & Related Resources
+
+- Main builder (`7`, `12`, `24`, or `25` doors, zero login): https://digitaleradventskalender.com/
+- Shared friends board (`1–3` doors per guest via link or 9:16 code): https://digitaleradventskalender.com/mit-freunden
+- Browser mini-games for virtual door wrap skins: https://digitaleradventskalender.com/spiele
+
+## License
+
+[MIT](./LICENSE)
