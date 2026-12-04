@@ -11,6 +11,7 @@ Zero-dependency vanilla JavaScript patterns extracted from building **[Digitaler
 | [`snippets/seeded-shuffle.js`](./snippets/seeded-shuffle.js) | Deterministic **FNV-1a + xorshift32** Fisher-Yates door permutation synced across recipients by ID | [Teams & Business Guide](https://digitaleradventskalender.com/fuer-teams) |
 | [`snippets/story-canvas.js`](./snippets/story-canvas.js) | Client-side `1080×1920` (**9:16 Story PNG**) renderer with automatic line wrapping | [Story Access Code Entry](https://digitaleradventskalender.com/code) |
 | [`snippets/privacy-media-embed.js`](./snippets/privacy-media-embed.js) | Strict `https:` sanitizer + click-to-load `youtube-nocookie.com` & localized `open.spotify.com/intl-*` parser | [Free Alternatives Comparison](https://digitaleradventskalender.com/alternativen) |
+| [`snippets/audio-guard-and-balance.js`](./snippets/audio-guard-and-balance.js) | Capture-phase single-active `<audio>` guard + synchronous free vs. paid balance pre-check | [Pricing & AI Song Demo](https://digitaleradventskalender.com/preise) |
 
 ## Quick Usage
 
@@ -40,7 +41,28 @@ import { doorOrder } from "./snippets/seeded-shuffle.js";
 const layout = doorOrder(24, true, "CALENDAR_PUBLIC_ID");
 ```
 
-### 3. Run Unit Tests (Node >= 18)
+### 3. Single-Active `<audio>` Guard & Instant Dual-Balance Pre-Check
+
+```js
+import {
+  attachSingleActiveAudioGuard,
+  checkDualCreditPrecheck
+} from "./snippets/audio-guard-and-balance.js";
+
+// Pause sibling demo/custom MP3 players when a visitor starts playing one track
+const detachAudioGuard = attachSingleActiveAudioGuard(document);
+
+// Fail fast in UI before firing a network call when free mini-game credits cannot fund AI endpoints
+const check = checkDualCreditPrecheck({
+  freeBalance: 3,
+  paidBalance: 0,
+  requiredCost: 5,
+  mode: "paid_only"
+});
+// -> { ok: false, shortfall: 5, action: "prompt_purchase_or_fallback", ... }
+```
+
+### 4. Run Unit Tests (Node >= 18)
 
 ```bash
 npm test
@@ -50,7 +72,8 @@ npm test
 
 - Main builder (`7`, `12`, `24`, or `25` doors, zero login): https://digitaleradventskalender.com/
 - Shared friends board (`1–3` doors per guest via link or 9:16 code): https://digitaleradventskalender.com/mit-freunden
-- Browser mini-games for virtual door wrap skins: https://digitaleradventskalender.com/spiele
+- Browser mini-games for virtual door wrap skins (`2–4 ❄️`): https://digitaleradventskalender.com/spiele
+- Optional one-time credit packs & demo AI song audio: https://digitaleradventskalender.com/preise
 
 ## License
 

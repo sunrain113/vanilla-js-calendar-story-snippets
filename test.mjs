@@ -4,6 +4,10 @@ import { buildFloatingIcsText, icsEscape } from "./snippets/ics-reminder.js";
 import { doorOrder } from "./snippets/seeded-shuffle.js";
 import { wrapCanvasText } from "./snippets/story-canvas.js";
 import { safeHttpsUrl, parseMedia } from "./snippets/privacy-media-embed.js";
+import {
+  attachSingleActiveAudioGuard,
+  checkDualCreditPrecheck
+} from "./snippets/audio-guard-and-balance.js";
 
 // 1. Date helpers & German label formatting
 const base = parseYmd("2026-12-01");
@@ -55,4 +59,52 @@ assert.equal(
 );
 assert.equal(parseMedia("https://example.org/gift")?.kind, "link");
 
-console.log("All 5 snippet test groups passed.");
+// 6. Single-active <audio> coordinator & synchronous dual-balance pre-check
+let capturedListener = null;
+const mockPlayers = [
+  { tagName: "AUDIO", paused: false, pauseCalls: 0, pause() { this.paused = true; this.pauseCalls += 1; } },
+  { tagName: "AUDIO", paused: true, pauseCalls: 0, pause() { this.paused = true; this.pauseCalls += 1; } },
+  { tagName: "AUDIO", paused: false, pauseCalls: 0, pause() { this.paused = true; this.pauseCalls += 1; } }
+];
+const mockRoot = {
+  addEventListener(type, fn, capture) {
+    if (type === "play" && capture === true) capturedListener = fn;
+  },
+  removeEventListener(type, fn, capture) {
+    if (type === "play" && capture === true && capturedListener === fn) capturedListener = null;
+  },
+  querySelectorAll(sel) {
+    return sel === "audio" ? mockPlayers : [];
+  }
+};
+const detach = attachSingleActiveAudioGuard(mockRoot);
+assert.equal(typeof capturedListener, "function");
+mockPlayers[1].paused = false;
+capturedListener({ target: mockPlayers[1] });
+assert.equal(mockPlayers[0].pauseCalls, 1);
+assert.equal(mockPlayers[1].pauseCalls, 0);
+assert.equal(mockPlayers[2].pauseCalls, 1);
+detach();
+assert.equal(capturedListener, null);
+
+const blockedAi = checkDualCreditPrecheck({
+  freeBalance: 3,
+  paidBalance: 0,
+  requiredCost: 5,
+  mode: "paid_only"
+});
+assert.equal(blockedAi.ok, false);
+assert.equal(blockedAi.shortfall, 5);
+assert.equal(blockedAi.action, "prompt_purchase_or_fallback");
+
+const okWrap = checkDualCreditPrecheck({
+  freeBalance: 3,
+  paidBalance: 1,
+  requiredCost: 4,
+  mode: "free_or_paid"
+});
+assert.equal(okWrap.ok, true);
+assert.equal(okWrap.shortfall, 0);
+assert.equal(okWrap.action, "proceed");
+
+console.log("All 6 snippet test groups passed.");
