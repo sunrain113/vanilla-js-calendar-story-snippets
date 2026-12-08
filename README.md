@@ -11,7 +11,9 @@ Zero-dependency vanilla JavaScript patterns extracted from building **[Digitaler
 | [`snippets/seeded-shuffle.js`](./snippets/seeded-shuffle.js) | Deterministic **FNV-1a + xorshift32** Fisher-Yates door permutation synced across recipients by ID | [Teams & Business Guide](https://digitaleradventskalender.com/fuer-teams) |
 | [`snippets/story-canvas.js`](./snippets/story-canvas.js) | Client-side `1080×1920` (**9:16 Story PNG**) renderer with automatic line wrapping | [Story Access Code Entry](https://digitaleradventskalender.com/code) |
 | [`snippets/privacy-media-embed.js`](./snippets/privacy-media-embed.js) | Strict `https:` sanitizer + click-to-load `youtube-nocookie.com` & localized `open.spotify.com/intl-*` parser | [Free Alternatives Comparison](https://digitaleradventskalender.com/alternativen) |
-| [`snippets/audio-guard-and-balance.js`](./snippets/audio-guard-and-balance.js) | Capture-phase single-active `<audio>` guard + synchronous free vs. paid balance pre-check | [Pricing & AI Song Demo](https://digitaleradventskalender.com/preise) |
+| [`snippets/audio-guard-and-balance.js`](./snippets/audio-guard-and-balance.js) | Capture-phase single-active `<audio>` guard + synchronous free vs. paid balance pre-check | [Pricing & Song Demo](https://digitaleradventskalender.com/preise) |
+| [`snippets/wichteln-derangement.mjs`](./snippets/wichteln-derangement.mjs) | Backtracking constraint derangement solver + UTF-8 URL-safe reveal tokens for German umlauts | [Wichteln Online Auslosen](https://digitaleradventskalender.com/wichteln-auslosen) |
+| [`snippets/canvas-yield-and-sprites.mjs`](./snippets/canvas-yield-and-sprites.mjs) | `scheduler.yield()` INP helper + offscreen Canvas glow-sprite palette cache | [Musikalische Weihnachtsgrüße & QR-Sticker](https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik) |
 
 ## Quick Usage
 
@@ -62,7 +64,18 @@ const check = checkDualCreditPrecheck({
 // -> { ok: false, shortfall: 5, action: "prompt_purchase_or_fallback", ... }
 ```
 
-### 4. Run Unit Tests (Node >= 18)
+### 4. Wichteln Draw & Sprite-Cached Canvas Exports
+
+```js
+import { solveWichtelnDraw, encodeRevealToken } from "./snippets/wichteln-derangement.mjs";
+import { yieldToMain, createSpriteCache } from "./snippets/canvas-yield-and-sprites.mjs";
+
+const assignments = solveWichtelnDraw(["Jonas", "Clara", "David", "Jürgen"], [["Clara", "David"]]);
+const secretToken = encodeRevealToken({ g: assignments[0].giver, t: assignments[0].receiver });
+await yieldToMain();
+```
+
+### 5. Run Unit Tests (Node >= 18)
 
 ```bash
 npm test
@@ -71,9 +84,11 @@ npm test
 ## Live Examples & Related Resources
 
 - Main builder (`7`, `12`, `24`, or `25` doors, zero login): https://digitaleradventskalender.com/
+- Online Wichteln generator without email collection: https://digitaleradventskalender.com/wichteln-auslosen
+- Musical Christmas greeting card & printable QR gift sticker: https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik
 - Shared friends board (`1–3` doors per guest via link or 9:16 code): https://digitaleradventskalender.com/mit-freunden
 - Browser mini-games for virtual door wrap skins (`2–4 ❄️`): https://digitaleradventskalender.com/spiele
-- Optional one-time credit packs & demo AI song audio: https://digitaleradventskalender.com/preise
+- Free alternatives guide: https://digitaleradventskalender.com/alternativen
 
 ## License
 

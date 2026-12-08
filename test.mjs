@@ -8,6 +8,15 @@ import {
   attachSingleActiveAudioGuard,
   checkDualCreditPrecheck
 } from "./snippets/audio-guard-and-balance.js";
+import {
+  solveWichtelnDraw,
+  encodeRevealToken,
+  decodeRevealToken
+} from "./snippets/wichteln-derangement.mjs";
+import {
+  yieldToMain,
+  createSpriteCache
+} from "./snippets/canvas-yield-and-sprites.mjs";
 
 // 1. Date helpers & German label formatting
 const base = parseYmd("2026-12-01");
@@ -107,4 +116,53 @@ assert.equal(okWrap.ok, true);
 assert.equal(okWrap.shortfall, 0);
 assert.equal(okWrap.action, "proceed");
 
-console.log("All 6 snippet test groups passed.");
+// 7. Constraint Wichteln derangement & German umlaut/eszett UTF-8 reveal tokens
+const wgNames = ["Jonas", "Clara", "David", "Jürgen", "Bärbel", "Lukas"];
+const wgExcl = [
+  ["Clara", "David"],
+  ["Jürgen", "Bärbel"]
+];
+const draw = solveWichtelnDraw(wgNames, wgExcl);
+assert.equal(draw.length, wgNames.length);
+assert.equal(new Set(draw.map((d) => d.receiver)).size, wgNames.length);
+for (const { giver, receiver } of draw) {
+  assert.notEqual(giver, receiver);
+  assert.ok(
+    !(
+      (giver === "Clara" && receiver === "David") ||
+      (giver === "David" && receiver === "Clara") ||
+      (giver === "Jürgen" && receiver === "Bärbel") ||
+      (giver === "Bärbel" && receiver === "Jürgen")
+    )
+  );
+}
+assert.throws(
+  () => solveWichtelnDraw(["Max", "Lena", "Tim"], [["Max", "Lena"], ["Max", "Tim"]]),
+  /Unsatisfiable Wichteln constraints/
+);
+
+const tokenDe = encodeRevealToken({ g: "Jürgen", t: "Straße Größe 24", org: "WG Kreuzberg" });
+assert.ok(/^[A-Za-z0-9_-]+$/.test(tokenDe));
+assert.deepEqual(decodeRevealToken(tokenDe), { g: "Jürgen", t: "Straße Größe 24", org: "WG Kreuzberg" });
+
+// 8. Canvas yieldToMain & sprite cache deduplication
+await yieldToMain();
+let buildCalls = 0;
+const cache = createSpriteCache(
+  { frost: { colors: ["#AEE3FF"] }, bordeaux: { colors: ["#8E1B2B"] } },
+  (key, pal) => {
+    buildCalls += 1;
+    return { key, sprites: pal.colors.map((c) => `sprite:${c}`) };
+  }
+);
+const sFrost1 = cache.get("frost");
+const sFrost2 = cache.get("frost");
+const sFallback = cache.get("unknown-preset");
+assert.equal(sFrost1, sFrost2);
+assert.equal(sFallback, sFrost1);
+assert.equal(buildCalls, 1, "Sprite factory must build each palette only once");
+cache.get("bordeaux");
+assert.equal(buildCalls, 2);
+assert.equal(cache.size(), 2);
+
+console.log("All 8 snippet test groups passed.");
