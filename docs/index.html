@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vanilla-js-calendar-story-snippets — Wichteln Solver &amp; Canvas Sprite Cache</title>
+  <meta name="description" content="Interactive demo of German umlaut-safe Wichteln derangement solving, UTF-8 reveal tokens, and offscreen Canvas glow-sprite caching in vanilla JS." />
+  <link rel="canonical" href="https://sunrain113.github.io/vanilla-js-calendar-story-snippets/" />
+  <style>
+    :root {
+      --bg: #12151f;
+      --card: #1a1f2e;
+      --border: #2c354f;
+      --text: #f2f0ea;
+      --muted: #b6bed0;
+      --gold: #f0bf68;
+      --gold-ink: #1e1505;
+      --ok: #88e3b0;
+      --err: #ff8e84;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top left, #202841 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 3.5rem;
+    }
+    main { max-width: 980px; margin: 0 auto; }
+    header { margin-bottom: 1.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(240, 191, 104, 0.35);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .lead { color: var(--muted); max-width: 72ch; margin: 0 0 1.15rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .nav-links a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(26, 31, 46, 0.9);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .nav-links a.primary {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 0.35rem; color: var(--gold); }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0.35rem; }
+    textarea, select {
+      width: 100%;
+      background: #101420;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    button {
+      margin-top: 0.85rem;
+      background: var(--gold);
+      color: var(--gold-ink);
+      border: 0;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary {
+      background: #252c40;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .status { font-size: 0.85rem; margin-top: 0.65rem; min-height: 1.2rem; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.85rem; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code.token { font-family: var(--mono); font-size: 0.78rem; color: var(--ok); word-break: break-all; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c101a;
+      margin-top: 0.75rem;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">MIT Open Source · v1.2.0 · Vanilla JS</div>
+      <h1>Wichteln Solver &amp; Sprite-Cached Canvas Tree Playground</h1>
+      <p class="lead">
+        Standalone MIT snippets used in
+        <a href="https://digitaleradventskalender.com/" style="color:var(--gold)">Digitaler Adventskalender</a>:
+        test umlaut-safe Wichteln derangement constraints without storing participant e-mails, and inspect offscreen Canvas glow-sprite caching at 60 fps.
+      </p>
+      <nav class="nav-links" aria-label="German app and source links">
+        <a class="primary" href="https://digitaleradventskalender.com/wichteln-auslosen">Wichteln online auslosen</a>
+        <a href="https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik">Musikalische Weihnachtsgrüße &amp; QR-Sticker</a>
+        <a href="https://digitaleradventskalender.com/">Digitaler Adventskalender</a>
+        <a href="https://github.com/sunrain113/vanilla-js-calendar-story-snippets/releases/tag/v1.2.0">GitHub v1.2.0 (MIT)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="wichteln-heading">
+        <h2 id="wichteln-heading">1. Umlaut-Safe Wichteln Solver &amp; Reveal Tokens</h2>
+        <p class="sub">
+          Backtracking solver with symmetric exclusion pairs and UTF-8 Base64URL reveal tokens for German names (`ä`, `ö`, `ü`, `ß`).
+          Production app: <a href="https://digitaleradventskalender.com/wichteln-auslosen" style="color:var(--gold)">/wichteln-auslosen</a>.
+        </p>
+
+        <label for="wichtel-names">Teilnehmer (kommagetrennt oder je Zeile)</label>
+        <textarea id="wichtel-names" rows="3">Lukas, Jördis, Bärbel, Jonas, Müller, Klara</textarea>
+
+        <label for="wichtel-rules">Ausschluss-Regeln (Name A - Name B)</label>
+        <textarea id="wichtel-rules" rows="2">Lukas - Jördis
+Bärbel - Müller</textarea>
+
+        <button id="solve-btn" type="button">Wichteln auslosen</button>
+        <div id="wichtel-status" class="status" role="status" aria-live="polite"></div>
+
+        <table>
+          <thead>
+            <tr><th>Schenkt</th><th>UTF-8 Reveal-Token</th><th>Test</th></tr>
+          </thead>
+          <tbody id="wichtel-rows"></tbody>
+        </table>
+
+        <div id="wichtel-reveal" class="status ok" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="canvas-heading">
+        <h2 id="canvas-heading">2. Offscreen Glow-Sprite Palette Cache</h2>
+        <p class="sub">
+          Pre-renders radial gradients once per palette via <code>createSpriteCache()</code> so animated holiday cards avoid per-frame <code>shadowBlur</code> CPU spikes.
+          Used in <a href="https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik" style="color:var(--gold)">/weihnachtsgruesse-mit-musik</a>.
+        </p>
+
+        <label for="palette-select">Farbpalette</label>
+        <select id="palette-select">
+          <option value="gold">Tannengrün &amp; Warmgold</option>
+          <option value="winter">Mitternachtsblau &amp; Eis</option>
+          <option value="crimson">Samtrot &amp; Messing</option>
+        </select>
+
+        <canvas id="tree-canvas" width="420" height="270"></canvas>
+        <div id="perf-readout" class="status ok" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <footer>
+      Built from <a href="https://digitaleradventskalender.com/">Digitaler Adventskalender</a> ·
+      <a href="https://digitaleradventskalender.com/wichteln-auslosen">Wichteln ohne Anmeldung auslosen</a> ·
+      <a href="https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik">Musikalische Weihnachtskarte mit QR-Sticker</a> ·
+      MIT Source on <a href="https://github.com/sunrain113/vanilla-js-calendar-story-snippets">GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function encodeRevealToken(payload) {
+      const bytes = enc.encode(JSON.stringify(payload));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeRevealToken(token) {
+      let b64 = String(token).trim().replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(dec.decode(bytes));
+    }
+
+    function solveWichtelnDraw(names, exclusions = [], rng = Math.random) {
+      const clean = names.map((s) => s.trim()).filter(Boolean);
+      const seen = new Set();
+      for (const n of clean) {
+        const key = n.toLowerCase();
+        if (seen.has(key)) throw new RangeError(`Doppelter Name: "${n}"`);
+        seen.add(key);
+      }
+      const count = clean.length;
+      if (count < 2) throw new RangeError('Mindestens 2 Personen erforderlich.');
+
+      const forbidden = new Set();
+      for (const [aRaw, bRaw] of exclusions) {
+        const a = String(aRaw || '').trim();
+        const b = String(bRaw || '').trim();
+        if (a && b && a !== b) {
+          forbidden.add(`${a}\0${b}`);
+          forbidden.add(`${b}\0${a}`);
+        }
+      }
+
+      const order = clean
+        .map((giver) => ({
+          giver,
+          deg: clean.filter((r) => r !== giver && !forbidden.has(`${giver}\0${r}`)).length,
+        }))
+        .sort((a, b) => a.deg - b.deg)
+        .map((item) => item.giver);
+
+      const used = new Set();
+      const chosen = new Array(count);
+      function backtrack(idx) {
+        if (idx === count) return true;
+        const giver = order[idx];
+        const options = clean.filter((c) => !used.has(c) && c !== giver && !forbidden.has(`${giver}\0${c}`));
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        for (const candidate of options) {
+          used.add(candidate);
+          chosen[idx] = candidate;
+          if (backtrack(idx + 1)) return true;
+          used.delete(candidate);
+        }
+        return false;
+      }
+
+      if (!backtrack(0)) throw new Error('Keine gültige Auslosung möglich — bitte eine Ausschluss-Regel entfernen.');
+      const map = new Map();
+      for (let i = 0; i < count; i++) map.set(order[i], chosen[i]);
+      return clean.map((giver) => ({ giver, receiver: map.get(giver) }));
+    }
+
+    function createSpriteCache(palettes, drawSprite) {
+      const cache = new Map();
+      const keys = Object.keys(palettes);
+      const defaultKey = keys[0];
+      return {
+        get(key) {
+          const k = Object.prototype.hasOwnProperty.call(palettes, key) ? key : defaultKey;
+          if (!cache.has(k)) cache.set(k, drawSprite(k, palettes[k]));
+          return cache.get(k);
+        },
+        size: () => cache.size,
+      };
+    }
+
+    function renderWichteln() {
+      const statusEl = document.getElementById('wichtel-status');
+      const rowsEl = document.getElementById('wichtel-rows');
+      const revealEl = document.getElementById('wichtel-reveal');
+      revealEl.textContent = '';
+      rowsEl.textContent = '';
+
+      const names = document.getElementById('wichtel-names').value.split(/[\n,]+/);
+      const rules = document.getElementById('wichtel-rules').value
+        .split('\n')
+        .map((l) => l.split(/[-–—>]+/).map((s) => s.trim()))
+        .filter((p) => p.length >= 2 && p[0] && p[1]);
+
+      try {
+        const list = solveWichtelnDraw(names, rules);
+        statusEl.className = 'status ok';
+        statusEl.textContent = `${list.length} Lose ohne Server gespeichert & alle Ausschlüsse erfüllt.`;
+        for (const item of list) {
+          const token = encodeRevealToken({ g: item.giver, t: item.receiver });
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td');
+          td1.textContent = item.giver;
+          const td2 = document.createElement('td');
+          const code = document.createElement('code');
+          code.className = 'token';
+          code.textContent = token;
+          td2.appendChild(code);
+          const td3 = document.createElement('td');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'secondary';
+          btn.style.marginTop = '0';
+          btn.style.padding = '0.25rem 0.55rem';
+          btn.textContent = 'Aufdecken';
+          btn.addEventListener('click', () => {
+            const decoded = decodeRevealToken(token);
+            revealEl.textContent = `Token entschlüsselt: ${decoded.g} beschenkt ${decoded.t}`;
+          });
+          td3.appendChild(btn);
+          tr.append(td1, td2, td3);
+          rowsEl.appendChild(tr);
+        }
+      } catch (err) {
+        statusEl.className = 'status err';
+        statusEl.textContent = err.message;
+      }
+    }
+
+    const PALETTES = {
+      gold: { bg: '#0c1813', glow: 'rgba(240, 191, 104, 0.95)', core: '#fff7d6', star: '#ffd670' },
+      winter: { bg: '#0c1221', glow: 'rgba(130, 198, 255, 0.95)', core: '#e9f6ff', star: '#b5e3ff' },
+      crimson: { bg: '#190d14', glow: 'rgba(255, 132, 132, 0.95)', core: '#ffe9ec', star: '#ffd080' },
+    };
+
+    const spriteCache = createSpriteCache(PALETTES, (_key, pal) => {
+      const off = document.createElement('canvas');
+      off.width = 48;
+      off.height = 48;
+      const ctx = off.getContext('2d');
+      const g = ctx.createRadialGradient(24, 24, 1, 24, 24, 22);
+      g.addColorStop(0, pal.core);
+      g.addColorStop(0.3, pal.glow);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 48, 48);
+      return off;
+    });
+
+    const points = [];
+    for (let i = 0; i < 64; i++) {
+      const t = i / 63;
+      const angle = i * 0.62;
+      const radius = 12 + t * 92;
+      points.push({
+        baseX: 210 + Math.cos(angle) * radius * 0.85,
+        y: 42 + t * 195,
+        phase: i * 0.4,
+        scale: 0.48 + (1 - t) * 0.35,
+      });
+    }
+
+    const canvas = document.getElementById('tree-canvas');
+    const cctx = canvas.getContext('2d');
+    const readout = document.getElementById('perf-readout');
+    let lastReport = 0;
+
+    function animate(ts) {
+      const palKey = document.getElementById('palette-select').value;
+      const pal = PALETTES[palKey];
+      const sprite = spriteCache.get(palKey);
+      const t0 = performance.now();
+
+      cctx.fillStyle = pal.bg;
+      cctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of points) {
+        const pulse = 0.82 + 0.18 * Math.sin(ts * 0.003 + p.phase);
+        const size = 40 * p.scale * pulse;
+        const x = p.baseX + Math.sin(ts * 0.0015 + p.phase) * 3;
+        cctx.drawImage(sprite, x - size / 2, p.y - size / 2, size, size);
+      }
+
+      const drawMs = performance.now() - t0;
+      if (ts - lastReport > 400) {
+        lastReport = ts;
+        readout.textContent = `Cached palettes: ${spriteCache.size()} · Last frame draw: ${drawMs.toFixed(2)} ms (0 shadowBlur calls/frame)`;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    document.getElementById('solve-btn').addEventListener('click', renderWichteln);
+    renderWichteln();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

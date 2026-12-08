@@ -1,5 +1,7 @@
 # Vanilla JS Calendar & 9:16 Story Snippets
 
+> **Live interactive demo:** [Wichteln Solver & Sprite-Cached Canvas Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
+
 Zero-dependency vanilla JavaScript patterns extracted from building **[Digitaler Adventskalender](https://digitaleradventskalender.com/)** — a free, no-login, zero-upload German advent calendar builder that runs entirely in the browser.
 
 ## What Is Inside
