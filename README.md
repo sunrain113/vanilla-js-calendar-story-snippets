@@ -85,10 +85,18 @@ npm test
 
 ## Live Examples & Related Resources
 
+- **Interactive Browser Sandboxes & Mirrors (Tier-2 / Live Demos):**
+  - GitHub Pages Sandbox: https://sunrain113.github.io/vanilla-js-calendar-story-snippets/
+  - GitHub Public Gist (MRV Wichteln Solver + UTF-8 `#r=` Token Codec): https://gist.github.com/sunrain113/d6da192433c90ce08e2f022111163b7a
+  - CodePen Interactive Sandbox: https://codepen.io/Jack-Song/pen/qEmGbrY
+  - JSFiddle Interactive Sandbox: https://jsfiddle.net/rLd1cvfp/
 - Main builder (`7`, `12`, `24`, or `25` doors, zero login): https://digitaleradventskalender.com/
 - Online Wichteln generator without email collection: https://digitaleradventskalender.com/wichteln-auslosen
 - Musical Christmas greeting card & printable QR gift sticker: https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik
 - Shared friends board (`1–3` doors per guest via link or 9:16 code): https://digitaleradventskalender.com/mit-freunden
+- Teams & remote office guide: https://digitaleradventskalender.com/fuer-teams
+- 24 creative door ideas: https://digitaleradventskalender.com/ideen-tuerchen
+- Story access code entry: https://digitaleradventskalender.com/code
 - Browser mini-games for virtual door wrap skins (`2–4 ❄️`): https://digitaleradventskalender.com/spiele
 - Free alternatives guide: https://digitaleradventskalender.com/alternativen
 
