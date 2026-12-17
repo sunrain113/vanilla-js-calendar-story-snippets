@@ -1,6 +1,6 @@
 # Vanilla JS Calendar & 9:16 Story Snippets
 
-> **[馃摌 Read the Docs](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)** 路 **[馃巹 Digitaler Adventskalender](https://digitaleradventskalender.com/)** <!-- TIER2_TOP_BAR -->
+> **[馃摌 Read the Docs](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)** 路 **[馃巹 Digitaler Adventskalender](https://digitaleradventskalender.com/)** 路 **[馃梻锔?Carrd](https://jacksong113.carrd.co/)** 路 **[馃敆 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Wichteln Solver & Sprite-Cached Canvas Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
 
@@ -111,6 +111,7 @@ npm test
 - **GitHub Pages MRV Constraint Solver & Token Playground:** [sunrain113.github.io/vanilla-js-calendar-story-snippets/](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
 - **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/vanilla-js-calendar-story-snippets)
 - **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/d6da192433c90ce08e2f022111163b7a) 路 [CodePen](https://codepen.io/Jack-Song/pen/qEmGbrY) 路 [JSFiddle](https://jsfiddle.net/rLd1cvfp/)
+- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) 路 [Beacons Hub](https://beacons.ai/jacksong113)
 
 ### Citation (BibTeX)
 
