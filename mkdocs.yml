@@ -1,0 +1,16 @@
+site_name: Vanilla JS Calendar, Wichteln MRV Solver & Story Canvas Snippets
+site_description: Zero-dependency browser modules for floating-time ICS calendar reminders, umlaut-safe MRV Wichteln constraint solving, UTF-8 token codecs, and sprite-cached Canvas animations.
+repo_url: https://github.com/sunrain113/vanilla-js-calendar-story-snippets
+repo_name: sunrain113/vanilla-js-calendar-story-snippets
+docs_dir: .
+
+theme:
+  name: readthedocs
+
+nav:
+  - Modules & API Reference: README.md
+  - Digitaler Adventskalender: https://digitaleradventskalender.com/
+  - Online Wichteln ohne E-Mail: https://digitaleradventskalender.com/wichteln-auslosen
+  - Weihnachtsgruesse mit Musik & QR: https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik
+  - Gemeinsam mit Freunden: https://digitaleradventskalender.com/mit-freunden
+  - Adventskalender fuer Teams: https://digitaleradventskalender.com/fuer-teams

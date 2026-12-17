@@ -1,0 +1,31 @@
+{
+  "title": "vanilla-js-calendar-story-snippets: Zero-Dependency Client-Side MRV Gift-Draw Solver, Floating-Time ICS Reminders, and Sprite-Cached Canvas Helpers",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Song, Jack"
+    }
+  ],
+  "description": "<p>Zero-dependency vanilla JavaScript modules for registration-free browser calendar and group-draw workflows, including minimum-remaining-values (MRV) constraint backtracking for pairwise gift-draw exclusions, UTF-8 URL fragment capability tokens, floating-time RFC 5545 .ics calendar generation, and offscreen sprite-cached 2D Canvas animations.</p><p>Live German browser web app: <a href=\"https://digitaleradventskalender.com/\">Digitaler Adventskalender</a> (<a href=\"https://digitaleradventskalender.com/wichteln-auslosen\">Online Wichteln ohne E-Mail</a>, <a href=\"https://digitaleradventskalender.com/weihnachtsgruesse-mit-musik\">Weihnachtsgruesse mit Musik</a>, <a href=\"https://digitaleradventskalender.com/fuer-teams\">Team-Adventskalender</a>).</p>",
+  "keywords": [
+    "javascript",
+    "constraint-satisfaction",
+    "icalendar",
+    "html5-canvas",
+    "privacy-by-design",
+    "vanilla-js"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://digitaleradventskalender.com/",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/sunrain113/vanilla-js-calendar-story-snippets",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
