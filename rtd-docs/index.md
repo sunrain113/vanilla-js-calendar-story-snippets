@@ -1,4 +1,6 @@
-﻿# Vanilla JS Calendar & 9:16 Story Snippets
+# Vanilla JS Calendar & 9:16 Story Snippets
+
+> **[馃摌 Read the Docs](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)** 路 **[馃巹 Digitaler Adventskalender](https://digitaleradventskalender.com/)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Wichteln Solver & Sprite-Cached Canvas Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
 
@@ -99,6 +101,31 @@ npm test
 - Story access code entry: https://digitaleradventskalender.com/code
 - Browser mini-games for virtual door wrap skins (`2–4 ❄️`): https://digitaleradventskalender.com/spiele
 - Free alternatives guide: https://digitaleradventskalender.com/alternativen
+
+<!-- TIER2_MIRRORS_START -->
+## Documentation, Permanent DOI & Interactive Mirrors
+
+- **Technical Documentation (Read the Docs):** [vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320163` 鈥?DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)
+- **JSR Registry (`@sunrain113/vanilla-js-calendar-story-snippets`):** [jsr.io/@sunrain113/vanilla-js-calendar-story-snippets](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)
+- **GitHub Pages MRV Constraint Solver & Token Playground:** [sunrain113.github.io/vanilla-js-calendar-story-snippets/](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
+- **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/vanilla-js-calendar-story-snippets)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/d6da192433c90ce08e2f022111163b7a) 路 [CodePen](https://codepen.io/Jack-Song/pen/qEmGbrY) 路 [JSFiddle](https://jsfiddle.net/rLd1cvfp/)
+
+### Citation (BibTeX)
+
+``bibtex
+@software{song_2026_vanilla_js_calendar_snippets,
+  author       = {Song, Jack},
+  title        = {Vanilla JS Calendar, MRV Gift-Draw Solver & Story Export Snippets},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.2.1},
+  doi          = {10.5281/zenodo.25320163},
+  url          = {https://zenodo.org/records/25320163}
+}
+``
+<!-- TIER2_MIRRORS_END -->
 
 ## License
 
