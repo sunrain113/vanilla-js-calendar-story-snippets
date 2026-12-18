@@ -1,6 +1,6 @@
 # Vanilla JS Calendar & 9:16 Story Snippets
 
-> **[馃摌 Read the Docs](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)** 路 **[馃寪 GitHub Pages Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)** 路 **[馃巹 Digitaler Adventskalender](https://digitaleradventskalender.com/)** 路 **[馃梻锔?Carrd](https://jacksong113.carrd.co/)** 路 **[馃敆 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
+> **[📘 Read the Docs](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)** · **[🏛️ Zenodo DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)** · **[📦 JSR Package](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)** · **[🤗 Hugging Face Space](https://huggingface.co/spaces/jacksong113/wichteln-mrv-ics-sandbox)** · **[🧱 Neocities Mirror](https://jacksong113.neocities.org/adventskalender-de)** · **[🏔️ Codeberg Pages](https://jacksong.codeberg.page/vanilla-js-calendar-story-snippets/)** · **[🧰 SourceForge](https://sourceforge.net/projects/vanilla-calendar-story-js/)** · **[🌐 GitHub Pages Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)** · **[🎄 Digitaler Adventskalender](https://digitaleradventskalender.com/)** · **[🗂️ Carrd](https://jacksong113.carrd.co/)** · **[🔗 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
 
 > **Live interactive demo:** [Wichteln Solver & Sprite-Cached Canvas Playground](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
 
@@ -106,12 +106,15 @@ npm test
 ## Documentation, Permanent DOI & Interactive Mirrors
 
 - **Technical Documentation (Read the Docs):** [vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/](https://vanilla-js-calendar-story-snippets.readthedocs.io/en/latest/)
-- **Citable Software Archive (CERN Zenodo):** [Record `25320163` 鈥?DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320163` — DOI `10.5281/zenodo.25320163`](https://zenodo.org/records/25320163)
 - **JSR Registry (`@sunrain113/vanilla-js-calendar-story-snippets`):** [jsr.io/@sunrain113/vanilla-js-calendar-story-snippets](https://jsr.io/@sunrain113/vanilla-js-calendar-story-snippets)
+- **Hugging Face Static Space (Umlaut-Safe MRV Wichteln & ICS Sandbox):** [huggingface.co/spaces/jacksong113/wichteln-mrv-ics-sandbox](https://huggingface.co/spaces/jacksong113/wichteln-mrv-ics-sandbox) ([Direct Static App](https://jacksong113-wichteln-mrv-ics-sandbox.static.hf.space/index.html))
+- **Neocities Static Mirror:** [jacksong113.neocities.org/adventskalender-de](https://jacksong113.neocities.org/adventskalender-de)
 - **GitHub Pages MRV Constraint Solver & Token Playground:** [sunrain113.github.io/vanilla-js-calendar-story-snippets/](https://sunrain113.github.io/vanilla-js-calendar-story-snippets/)
-- **Open-Source Index:** [Black Duck Open Hub](https://openhub.net/p/vanilla-js-calendar-story-snippets)
-- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/d6da192433c90ce08e2f022111163b7a) 路 [CodePen](https://codepen.io/Jack-Song/pen/qEmGbrY) 路 [JSFiddle](https://jsfiddle.net/rLd1cvfp/)
-- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) 路 [Beacons Hub](https://beacons.ai/jacksong113)
+- **Codeberg Mirror & Codeberg Pages:** [Codeberg Repository](https://codeberg.org/jacksong/vanilla-js-calendar-story-snippets) · [Codeberg Pages Static Sandbox](https://jacksong.codeberg.page/vanilla-js-calendar-story-snippets/)
+- **Open-Source Index:** [SourceForge](https://sourceforge.net/projects/vanilla-calendar-story-js/) · [Black Duck Open Hub](https://openhub.net/p/vanilla-js-calendar-story-snippets)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/d6da192433c90ce08e2f022111163b7a) · [CodePen](https://codepen.io/Jack-Song/pen/qEmGbrY) · [JSFiddle](https://jsfiddle.net/rLd1cvfp/)
+- **Project Hubs:** [Carrd Portfolio](https://jacksong113.carrd.co/) · [Beacons Hub](https://beacons.ai/jacksong113)
 
 ### Citation (BibTeX)
 
